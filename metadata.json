@@ -1,0 +1,6 @@
+{
+  "name": "Morrow Cup",
+  "description": "Specialty takeaway coffee drinks and small-batch roasted coffee beans by Morrow Cup. Browse seasonal roasts, customize drinks, and build your café pickup order.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

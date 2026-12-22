@@ -1,0 +1,142 @@
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/damion/400.css";
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF5EE;
+  --color-white: #FFFFFF;
+  --color-espresso: #2B1C14;
+  --color-muted: #6F5F55;
+  --color-caramel: #8F5E34;
+  --color-caramel-hover: #734A27;
+  --color-latte: #E8D3B9;
+  --color-honey: #E3B866;
+  --color-sage: #8FAF86;
+  --color-mauve: #B47089;
+  --color-peach: #E59A76;
+
+  --color-honey-tint: rgba(227, 184, 102, 0.12);
+  --color-sage-tint: rgba(143, 175, 134, 0.12);
+  --color-mauve-tint: rgba(180, 112, 137, 0.12);
+  --color-peach-tint: rgba(229, 154, 118, 0.12);
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Damion", "Brush Script MT", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-caramel);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Barely visible 3% coffee-themed line pattern on the hero only */
+.hero-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232B1C14' stroke-width='0.9' stroke-opacity='0.035'%3E%3Cellipse cx='26' cy='28' rx='9' ry='6' transform='rotate(-28 26 28)'/%3E%3Cpath d='M20 31c4-1 8-4 12-6'/%3E%3Cellipse cx='88' cy='76' rx='8' ry='5.5' transform='rotate(34 88 76)'/%3E%3Cpath d='M82 72c4 2 7 5 11 8'/%3E%3Cpath d='M62 20c0 6-6 6-6 12s6 6 6 12'/%3E%3Cpath d='M22 86c5-2 9 2 14 0'/%3E%3Ccircle cx='96' cy='24' r='2.5'/%3E%3Ccircle cx='46' cy='96' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Hide scrollbars cleanly for horizontal mobile shelf */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth float animation for hero cup (paused off-screen via data-paused) */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-float {
+  animation: heroFloat 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.hero-float[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Curved text rotation helper */
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle bounce for order icon when item added */
+@keyframes iconBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.28);
+  }
+  65% {
+    transform: scale(0.92);
+  }
+}
+.animate-icon-bounce {
+  animation: iconBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-heart-pop {
+  animation: heartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
