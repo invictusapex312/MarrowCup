@@ -39,19 +39,6 @@ export interface Product {
   artworkMotif?: 'sun' | 'leaf' | 'berry' | 'ember' | 'wave' | 'drop' | 'bean';
 }
 
-export interface CartItem {
-  key: string; // unique composite key: productId + sizeId + milkOrGrindId
-  productId: string;
-  name: string;
-  accent: AccentKey;
-  packaging: PackagingKind;
-  unitPrice: number;
-  quantity: number;
-  sizeLabel?: string;
-  secondaryLabel?: string;
-  imageUrl?: string;
-}
-
 export interface ReviewItem {
   id: string;
   name: string;

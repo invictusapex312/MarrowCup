@@ -2,10 +2,10 @@ import type { EasyFeature } from './types';
 
 export const EASY_FEATURES: EasyFeature[] = [
   {
-    id: 'order-ahead',
-    title: 'Order ahead',
+    id: 'fresh-poured',
+    title: 'Freshly poured daily',
     description:
-      'Build your drink and bean list before stepping out, then show it at the counter for a calm pickup. Sample service note.',
+      'Every cup is brewed to order at the bar from freshly ground beans for bright aroma and balanced texture. Sample service note.',
     accent: 'honey',
     position: 'top-left',
     iconName: 'clock',

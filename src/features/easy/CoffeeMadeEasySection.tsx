@@ -95,7 +95,7 @@ export function CoffeeMadeEasySection() {
               aria-hidden="true"
             >
               {[
-                { id: 'order-ahead', d: 'M345 112 L485 178' },
+                { id: 'fresh-poured', d: 'M345 112 L485 178' },
                 { id: 'small-batches', d: 'M855 112 L715 178' },
                 { id: 'made-your-way', d: 'M345 300 L485 242' },
                 { id: 'low-waste', d: 'M855 300 L715 242' },

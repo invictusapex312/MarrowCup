@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { ChevronDown, Heart, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '../../components/packaging/BrandLogo';
@@ -11,13 +11,9 @@ export function Header() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const {
-    totalCount,
     favoritesCount,
     openSearch,
-    openOrderDrawer,
     openFavoritesDrawer,
-    orderIconRef,
-    orderBounceKey,
   } = useStore();
 
   const [scrolled, setScrolled] = useState(false);
@@ -208,7 +204,7 @@ export function Header() {
             </button>
           </nav>
 
-          {/* Right: Search, Favorites, Order-list icons with counts (no login icon) */}
+          {/* Right: Search & Favorites icons */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
@@ -229,24 +225,6 @@ export function Header() {
               {favoritesCount > 0 && (
                 <span className="absolute right-1.5 top-1.5 min-w-[18px] h-[18px] rounded-full bg-caramel px-1 text-[12px] leading-[18px] font-medium text-white text-center tabular-nums">
                   {favoritesCount}
-                </span>
-              )}
-            </button>
-
-            <button
-              ref={orderIconRef}
-              key={orderBounceKey}
-              type="button"
-              onClick={(e) => openOrderDrawer(e.currentTarget)}
-              aria-label={`Order list (${totalCount} items)`}
-              className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full text-espresso hover:bg-latte/45 hover:text-caramel transition-colors cursor-pointer ${
-                orderBounceKey > 0 ? 'animate-icon-bounce' : ''
-              }`}
-            >
-              <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.7} aria-hidden="true" />
-              {totalCount > 0 && (
-                <span className="absolute right-1.5 top-1.5 min-w-[18px] h-[18px] rounded-full bg-espresso px-1 text-[12px] leading-[18px] font-medium text-white text-center tabular-nums">
-                  {totalCount}
                 </span>
               )}
             </button>

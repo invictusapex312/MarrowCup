@@ -1,11 +1,9 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FlyingThumbnailLayer } from '../components/motion/FlyingThumbnailLayer';
 import { ProductDrawer } from '../components/ui/ProductDrawer';
 import { Footer } from '../features/nav/Footer';
 import { Header } from '../features/nav/Header';
 import { FavoritesDrawer } from '../features/order/FavoritesDrawer';
-import { OrderDrawer } from '../features/order/OrderDrawer';
 import { SearchModal } from '../features/order/SearchModal';
 import { useStore } from '../hooks/useStore';
 
@@ -35,10 +33,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <Footer />
 
       <ProductDrawer />
-      <OrderDrawer />
       <FavoritesDrawer />
       <SearchModal />
-      <FlyingThumbnailLayer />
 
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}

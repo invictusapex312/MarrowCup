@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Heart, Minus, Plus, X } from 'lucide-react';
+import { Heart, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ACCENT_TINT } from '../../content/site';
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
@@ -14,7 +14,6 @@ export function ProductDrawer() {
   const {
     activeProduct,
     closeProductDrawer,
-    addToOrder,
     isFavorite,
     toggleFavorite,
   } = useStore();
@@ -22,14 +21,12 @@ export function ProductDrawer() {
 
   const [sizeId, setSizeId] = useState<string>('');
   const [secondaryId, setSecondaryId] = useState<string>('');
-  const [qty, setQty] = useState<number>(1);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!activeProduct) return;
     setSizeId(activeProduct.sizeOptions?.[0]?.id ?? 'default');
     setSecondaryId(activeProduct.milkOrGrindOptions?.[0]?.id ?? 'none');
-    setQty(1);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.setTimeout(() => closeBtnRef.current?.focus(), 60);
@@ -55,22 +52,7 @@ export function ProductDrawer() {
       (selectedSecondary?.priceDelta ?? 0)
     : 0;
 
-  const lineTotal = unitPrice * qty;
   const fav = activeProduct ? isFavorite(activeProduct.id) : false;
-
-  const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (!activeProduct) return;
-    addToOrder(activeProduct, {
-      sizeId: selectedSize?.id ?? 'default',
-      sizeLabel: selectedSize?.label ?? activeProduct.unitLabel,
-      secondaryId: selectedSecondary?.id ?? 'none',
-      secondaryLabel: selectedSecondary?.label,
-      unitPrice,
-      quantity: qty,
-      sourceEl: e.currentTarget,
-    });
-    closeProductDrawer();
-  };
 
   return (
     <AnimatePresence>
@@ -267,32 +249,28 @@ export function ProductDrawer() {
               )}
             </div>
 
-            {/* Footer actions: Quantity stepper + Add to order with live price */}
-            <div className="border-t border-latte bg-white px-6 py-4 flex items-center gap-3">
-              <div className="inline-flex items-center rounded-full border border-latte bg-cream h-12 px-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-espresso hover:bg-white cursor-pointer"
-                >
-                  <Minus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                </button>
-                <span className="w-7 text-center text-[0.95rem] font-medium tabular-nums">
-                  {qty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.min(20, q + 1))}
-                  aria-label="Increase quantity"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-espresso hover:bg-white cursor-pointer"
-                >
-                  <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                </button>
+            {/* Footer actions: Save to favorites + available at café */}
+            <div className="border-t border-latte bg-white px-6 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[12px] text-muted">Available in café</p>
+                <p className="text-[1.15rem] font-medium text-espresso tabular-nums">
+                  {formatINR(unitPrice)}
+                </p>
               </div>
 
-              <Button onClick={handleAdd} className="flex-1" magnetic={false}>
-                Add · {formatINR(lineTotal)}
+              <Button
+                type="button"
+                variant={fav ? 'secondary' : 'primary'}
+                onClick={() => toggleFavorite(activeProduct.id)}
+                magnetic={false}
+              >
+                <Heart
+                  className="h-4 w-4 mr-1.5 inline"
+                  strokeWidth={1.75}
+                  fill={fav ? 'currentColor' : 'none'}
+                  aria-hidden="true"
+                />
+                {fav ? 'Saved' : 'Save favorite'}
               </Button>
             </div>
           </motion.div>

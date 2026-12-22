@@ -32,8 +32,8 @@ export default function PrivacyPage() {
               1. Local browser storage
             </h2>
             <p className="text-muted">
-              Your order list and saved favorites are stored strictly in your browser&apos;s{' '}
-              <code>localStorage</code> so they persist across refreshes. Nothing is synced to an external account, and you can clear your order list anytime from the order drawer.
+              Your saved favorites are stored strictly in your browser&apos;s{' '}
+              <code>localStorage</code> so they persist across refreshes. Nothing is synced to an external account, and you can remove saved items anytime from the favorites drawer.
             </p>
           </section>
 

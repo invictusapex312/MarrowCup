@@ -28,7 +28,7 @@ export function SignatureDrinksSection() {
         <SectionHeading
           id="signatures-heading"
           title="Signature drinks"
-          subtitle="House recipes poured daily at the espresso bar. Select a drink to adjust size or milk and add it to your order list."
+          subtitle="House recipes poured daily at the espresso bar. Select a drink to explore size, milk, and tasting notes."
         />
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

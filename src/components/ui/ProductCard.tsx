@@ -1,5 +1,5 @@
 import { ArrowRight, Heart } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ACCENT_TINT } from '../../content/site';
 import type { Product } from '../../content/types';
 import { useStore } from '../../hooks/useStore';
@@ -18,9 +18,8 @@ export function ProductCard({
   overlapTop = true,
   className = '',
 }: ProductCardProps) {
-  const { isFavorite, toggleFavorite, addToOrder, openProductDrawer } = useStore();
+  const { isFavorite, toggleFavorite, openProductDrawer } = useStore();
   const [heartPop, setHeartPop] = useState(false);
-  const addBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const fav = isFavorite(product.id);
   const cardBg = ACCENT_TINT[product.accent];
@@ -30,11 +29,6 @@ export function ProductCard({
     toggleFavorite(product.id);
     setHeartPop(true);
     window.setTimeout(() => setHeartPop(false), 320);
-  };
-
-  const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    addToOrder(product, { sourceEl: e.currentTarget });
   };
 
   const handleOpen = (e: React.MouseEvent<HTMLElement>) => {
@@ -127,15 +121,14 @@ export function ProductCard({
           </span>
         </div>
 
-        {/* Action row: Add to order pill + heart button */}
+        {/* Action row: View details pill + heart button */}
         <div className="mt-auto pt-4 flex items-center gap-2.5">
           <button
-            ref={addBtnRef}
             type="button"
-            onClick={handleAdd}
+            onClick={handleOpen}
             className="group/btn flex-1 h-11 rounded-full bg-white text-espresso text-[0.85rem] font-medium border border-espresso/10 hover:bg-caramel hover:text-white hover:border-caramel transition-colors duration-200 inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap px-4"
           >
-            <span>Add to order</span>
+            <span>View details</span>
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
               strokeWidth={1.75}

@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../content/site';
-import type { CartItem, DayHours } from '../content/types';
+import type { DayHours } from '../content/types';
 
 export function formatINR(amount: number): string {
   return new Intl.NumberFormat(SITE_CONFIG.locale, {
@@ -125,28 +125,4 @@ export function getCafeOpenStatus(
     currentDayIndex: dayIndex,
     currentTimeFormatted: formatted,
   };
-}
-
-export function buildOrderSummaryText(items: CartItem[], total: number): string {
-  const lines = items.map((item) => {
-    const opts = [item.sizeLabel, item.secondaryLabel].filter(Boolean).join(', ');
-    const optSuffix = opts ? ` (${opts})` : '';
-    return `${item.quantity}x ${item.name}${optSuffix} — ${formatINR(item.unitPrice * item.quantity)}`;
-  });
-
-  return [
-    `Hello ${SITE_CONFIG.brandName}! Here is my takeaway order list:`,
-    '',
-    ...lines,
-    '',
-    `Estimated total: ${formatINR(total)}`,
-    '(Not a payment or confirmed order.)',
-  ].join('\n');
-}
-
-export function buildWhatsAppOrderUrl(items: CartItem[], total: number): string | null {
-  const cleanNumber = SITE_CONFIG.whatsappNumber.replace(/\D/g, '');
-  if (!cleanNumber) return null;
-  const text = encodeURIComponent(buildOrderSummaryText(items, total));
-  return `https://wa.me/${cleanNumber}?text=${text}`;
 }

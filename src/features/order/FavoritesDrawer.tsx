@@ -15,7 +15,6 @@ export function FavoritesDrawer() {
     isFavoritesOpen,
     closeFavoritesDrawer,
     toggleFavorite,
-    addToOrder,
     openProductDrawer,
   } = useStore();
   const reduced = usePrefersReducedMotion();
@@ -121,9 +120,12 @@ export function FavoritesDrawer() {
                           size="sm"
                           variant="soft"
                           magnetic={false}
-                          onClick={(e) => addToOrder(product, { sourceEl: e.currentTarget })}
+                          onClick={(e) => {
+                            closeFavoritesDrawer();
+                            openProductDrawer(product, e.currentTarget);
+                          }}
                         >
-                          Add
+                          View
                         </Button>
                         <button
                           type="button"

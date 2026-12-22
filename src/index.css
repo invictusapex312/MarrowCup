@@ -110,22 +110,6 @@
   }
 }
 
-/* Gentle bounce for order icon when item added */
-@keyframes iconBounce {
-  0%, 100% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(1.28);
-  }
-  65% {
-    transform: scale(0.92);
-  }
-}
-.animate-icon-bounce {
-  animation: iconBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 @keyframes heartPop {
   0% {
     transform: scale(1);

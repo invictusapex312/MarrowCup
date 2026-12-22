@@ -28,11 +28,6 @@ export const SITE_CONFIG = {
   locale: 'en-IN',
   timezone: 'Asia/Kolkata',
   /**
-   * Optional WhatsApp number in international digits only (e.g. "919876543210").
-   * Leave empty to switch the order list button to "Show this at the counter".
-   */
-  whatsappNumber: '',
-  /**
    * Optional newsletter discount copy. Undefined by default so no discount is claimed
    * unless a real offer is configured here.
    */
@@ -68,8 +63,6 @@ export const SITE_CONFIG = {
     { dayIndex: 0, day: 'Sunday', shortDay: 'Sun', closed: true },
   ] as DayHours[],
   openingTimeFact: '7:30 am',
-  disclaimerOrderNote:
-    'This list prepares your pickup summary only. It is not a payment or confirmed order.',
   demoModeMessage: 'Demo mode: nothing was sent.',
   menuDropdownCategories: [
     { label: 'All offerings', to: '/menu' },
